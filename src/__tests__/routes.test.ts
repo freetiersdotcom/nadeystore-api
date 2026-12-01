@@ -553,6 +553,7 @@ describe('GET /v1/downloads/:token', () => {
     const res   = await SELF.fetch(new Request(`http://localhost/v1/downloads/${token}`));
     expect(res.status).toBe(200);
     expect(res.headers.get('Content-Disposition')).toContain('test-file.pdf');
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('*');   // the storefront downloads the file from another origin
     expect(await res.text()).toBe('hello file');
     expect(Number(res.headers.get('X-Downloads-Remaining'))).toBeGreaterThanOrEqual(0);
     const [row] = await db.query<any>(`SELECT download_count FROM download_tokens`);

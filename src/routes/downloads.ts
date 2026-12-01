@@ -122,8 +122,12 @@ app.openapi(getDownload, async (c) => {
   const downloadsRemaining = Math.max(0, tokenRow.max_downloads - tokenRow.download_count - 1);
   
   // Stream file directly to the client
+  // A raw Response does not get the CORS headers set by the middleware, so the browser would block the storefront's
+  // background fetch of the file. They are set here.
   return new Response(object.body, {
     headers: {
+      'Access-Control-Allow-Origin':   '*',
+      'Access-Control-Expose-Headers': 'Content-Disposition, X-Downloads-Remaining',
       'Content-Type':           contentType,
       'Content-Disposition':    `attachment; filename="${filename}"`,
       'Cache-Control':          'private, no-store',
