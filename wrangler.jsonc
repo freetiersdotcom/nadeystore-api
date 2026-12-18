@@ -31,12 +31,12 @@
 
   "vars": {
 	"STORE_NAME": "Santé Natur'",
-	"STORE_URL": "https://nadeystore.freetiers-com.workers.dev",
+	"STORE_URL": "https://nadeystore.freetiers.workers.dev",
 	"IMAGES_URL": "nadeystore-api",
 	"COD_COUNTRIES": "BJ",
-	"ADMIN_ORIGINS": "https://nadeystore-admin.freetiers-com.workers.dev",
-  "ADMIN_URL": "https://nadeystore-admin.freetiers-com.workers.dev",
-  "STORE_ORIGINS":"https://nadeystore.freetiers-com.workers.dev",
+	"ADMIN_ORIGINS": "https://nadeystore-admin.freetiers.workers.dev",
+  "ADMIN_URL": "https://nadeystore-admin.freetiers.workers.dev",
+  "STORE_ORIGINS":"https://nadeystore.freetiers.workers.dev",
   "CONTACT_NOTIFY_EMAIL":"",
   "PASSKEY_RP_ID":""
   },
